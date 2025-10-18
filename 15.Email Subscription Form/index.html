@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Subscription Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="hero">
+  <h3>Coming Soon</h3>
+  <h1>Our Brand New <br>Website is on its way</h1>
+
+  <form name="submit-to-google-sheet">
+    <input name="Email" type="email" placeholder="Your Email Id" required>
+    <button type="submit">
+      <img src="https://cdn-icons-png.flaticon.com/512/46/46076.png" alt="">
+    </button>
+  </form>
+
+  <span></span>
+</div>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbyjfjGqj5TVWDXyK9OzdMEtslCwV1UwHuhxzasmtzNi12sQgPavZbWVFM1ZXVq_ixSwmg/exec';
+  const form = document.forms['submit-to-google-sheet'];
+  const msg = document.querySelector('span');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    fetch(scriptURL, { method: 'POST', body: new FormData(form) })
+      .then(response => {
+        msg.innerHTML = "✅ Thank you for subscribing!";
+        setTimeout(() => (msg.innerHTML = ""), 5000);
+        form.reset();
+      })
+      .catch(error => {
+        msg.innerHTML = "❌ Submission failed!";
+        console.error('Error!', error.message);
+      });
+  });
+</script>
+
+</body>
+</html>

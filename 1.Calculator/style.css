@@ -1,0 +1,87 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+.container {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    background: #e3e3e3; /* Light grey background for the page */
+    justify-content: center;
+    align-items: center;
+}
+
+.calculator {
+    width: 350px;
+    background: #3a4452; /* Dark background for the calculator itself */
+    border-radius: 15px; /* Slightly more rounded corners */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2); /* Stronger shadow for depth */
+    padding: 20px;
+}
+
+/* Base styling for all input buttons */
+.container form input {
+    border: 0;
+    outline: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    /* Soft 'Neumorphism' effect */
+    box-shadow: -8px -8px 15px rgba(255, 255, 255, 0.1), 
+                5px 5px 15px rgba(0, 0, 0, 0.2); 
+    background: #6c757d; /* A neutral, slightly darker background for numbers */
+    color: #ffffff; /* White text for better contrast */
+    font-size: 22px;
+    cursor: pointer; /* Indicate they are clickable */
+    margin: 5px; /* Add some space between buttons */
+}
+
+/* Hover effect for buttons */
+.container form input:hover {
+    background: #868e96; /* Lighten on hover */
+}
+
+/* Highlight for Operator Buttons (e.g., +, -, *, /) */
+.container form input.operator {
+    background: #f7941d; /* Vibrant Orange color for operators */
+    color: #3a4452; /* Dark text on orange */
+    font-weight: bold;
+}
+
+/* Highlight for Equals Button */
+.container form input.equal {
+    background: #28a745; /* Green color for the equals sign */
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Style for the Clear (AC or C) Button */
+.container form input.clear {
+    background: #dc3545; /* Red color for the clear/reset button */
+    color: #ffffff;
+}
+
+form .display{
+    display: flex;
+    justify-content: flex-end;
+    margin: 20px 0;
+}
+
+form .display input{
+    text-align: right;
+    flex:1;
+    font-size:45px;
+    box-shadow: none;
+}
+
+form input .equal{
+    width:145px
+}
+
+form input .operator{
+    color:#145e50
+}
+

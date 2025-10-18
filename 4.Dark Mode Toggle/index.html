@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <h2 class="logo">MyPortfolio</h2>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#hire">Hire Me</a></li>
+    </ul>
+    <img id="icon" src="https://cdn-icons-png.flaticon.com/512/3351/3351283.png" alt="">
+  </nav>
+
+  <!-- Banner -->
+  <section id="home" class="banner">
+    <h1>Welcome to My Website</h1>
+    <p>Hi! I'm a web developer who loves creating beautiful and functional websites.</p>
+    <button>Learn More</button>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I’m a passionate front-end developer skilled in HTML, CSS, and JavaScript. I enjoy building responsive, interactive, and user-friendly websites.</p>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="projects">
+      <div class="card">Project 1</div>
+      <div class="card">Project 2</div>
+      <div class="card">Project 3</div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Services</h2>
+    <ul>
+      <li>Web Design</li>
+      <li>Front-End Development</li>
+      <li>Responsive Layouts</li>
+    </ul>
+  </section>
+
+  <!-- Hire Me -->
+  <section id="hire">
+    <h2>Hire Me</h2>
+    <p>Interested in working together? Let’s build something amazing!</p>
+    <button>Contact Now</button>
+  </section>
+
+
+  <script>
+
+    var icon = document.getElementById("icon");
+
+    icon.onclick = function(){
+      document.body.classList.toggle("dark-theme");
+      if(document.body.classList.contains("dark-theme")){
+        icon.src = "https://static.vecteezy.com/system/resources/previews/021/013/468/large_2x/sun-icon-on-transparent-background-free-png.png";
+      }else{
+         icon.src="https://cdn-icons-png.flaticon.com/512/3351/3351283.png"
+ 
+      }
+    }
+
+  </script>
+
+
+
+
+
+
+
+
+
+</body>
+</html>

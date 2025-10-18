@@ -1,0 +1,114 @@
+/* Reset and base styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Quote box styling */
+.quote-box {
+  background: #fff;
+  width: 90%;
+  max-width: 600px;
+  border-radius: 20px;
+  padding: 40px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.quote-box h2 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  position: relative;
+  color: #333;
+}
+
+.quote-box blockquote {
+  font-size: 20px;
+  color: #555;
+  line-height: 1.6;
+  margin: 20px 0;
+  position: relative;
+}
+
+.quote-box blockquote::before,
+.quote-box blockquote::after {
+  content: '"';
+  font-size: 32px;
+  color: #6a11cb;
+}
+
+.quote-box span {
+  display: block;
+  margin-top: 10px;
+  font-size: 18px;
+  color: #777;
+  font-style: italic;
+}
+
+/* Button styling */
+.quote-box div {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.quote-box button {
+  border: none;
+  outline: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.quote-box button:first-child {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: white;
+}
+
+.quote-box button:first-child:hover {
+  transform: scale(1.05);
+}
+
+.quote-box button img {
+  width: 22px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.quote-box button:last-child {
+  background: #e0e7ff;
+  color: #333;
+}
+
+.quote-box button:last-child:hover {
+  background: #c7d2fe;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .quote-box {
+    padding: 25px 20px;
+  }
+
+  .quote-box h2 {
+    font-size: 20px;
+  }
+
+  .quote-box blockquote {
+    font-size: 18px;
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="gallery-wrap">
+
+        <img id="backBtn" src="https://tse1.mm.bing.net/th/id/OIP.bJPd-eud68jE583arFBaugHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+      
+          <div class="gallery">
+
+            <div>
+
+    <span><img src="https://640c501d39.cbaul-cdnwnd.com/5eb327c9654d246382decc5d1d8cfd6c/200000790-8434584347/cristiano-ronaldo-portugal-5-june-2022.jpg?ph=640c501d39" alt="Ronaldo 1" width="150"></span>
+    <span><img src="https://tse3.mm.bing.net/th/id/OIP.OZZqaGTYwnSI0GV7juwnUgHaE8?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ronaldo 2" width="150"></span>
+    <span><img src="https://image-cdn.essentiallysports.com/wp-content/uploads/imago1032510779h.jpg" alt="Ronaldo 3" width="150"></span>
+</div>
+
+<div>
+    <span><img src="https://images0.persgroep.net/rcs/fJB0_UVWO9JxklKhZqMKIh0es3U/diocontent/225194489/_fill/1239/900/?appId=21791a8992982cd8da851550a453bd7f&quality=0.9" alt="Ronaldo 4" width="150"></span>
+    <span><img src="https://tse4.mm.bing.net/th/id/OIP.4Dbz_2BrXS4R_dI2Ev3mkwHaE8?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ronaldo 5" width="150"></span>
+    <span><img src="https://tse3.mm.bing.net/th/id/OIP.USKZgqS7P5rqMZYMfMvAiAAAAA?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Ronaldo 6" width="150"></span>
+</div>
+
+          </div>
+
+
+      <img id="nextBtn" src="https://tse4.mm.bing.net/th/id/OIP.9tx6D2IDqRatyRAFTKUEmQHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="">
+
+    </div>
+
+
+<script>
+
+let scrollContainer = document.querySelector('.gallery');
+let backBtn = document.getElementById('backBtn');
+let nextBtn = document.getElementById('nextBtn');
+
+scrollContainer.addEventListener('wheel', (evt) => {
+    evt.preventDefault();
+    scrollContainer.scrollLeft += evt.deltaY;
+    scrollContainer.style.scrollBehavior = "auto";
+});
+
+nextBtn.addEventListener('click', () => {
+    scrollContainer.style.scrollBehavior = "smooth";
+    scrollContainer.scrollLeft += 900;
+});
+
+backBtn.addEventListener('click', () => {
+    scrollContainer.style.scrollBehavior = "smooth";
+    scrollContainer.scrollLeft -= 900;
+});
+
+
+
+</script>
+
+
+
+
+
+    
+</body>
+</html>

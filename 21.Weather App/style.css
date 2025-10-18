@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #74ABE2, #5563DE);
+}
+
+.card {
+  background: #fff;
+  width: 350px;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f1f3f6;
+  border-radius: 30px;
+  padding: 8px 15px;
+  margin-bottom: 25px;
+}
+
+.search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  flex: 1;
+}
+
+.search button {
+  border: none;
+  background: #4A6CF7;
+  padding: 10px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search button:hover {
+  background: #3a58d1;
+}
+
+.search button img {
+  width: 18px;
+  filter: invert(1);
+}
+
+.weather img {
+  width: 100px;
+  margin: 10px 0;
+}
+
+.card h1 {
+  font-size: 35px;
+  color: #333;
+}
+
+.card h1:nth-of-type(2) {
+  font-size: 22px;
+  color: #555;
+  font-weight: 500;
+}
+
+.details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 25px;
+}
+
+.col {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.col img {
+  width: 40px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+
+.col p:first-child {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+}
+
+.col p:last-child {
+  font-size: 14px;
+  color: #666;
+}
+
+.weather{
+    display: none;
+}
+
+.error{
+    text-align: left;
+    margin-left: 10px;;
+    font-size: 14px;
+    margin-top: 10px;
+    display: none;
+}

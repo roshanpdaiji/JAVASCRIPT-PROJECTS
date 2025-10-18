@@ -1,0 +1,136 @@
+body {
+    /* Basic body styling for a clean look */
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 50px; /* Space for the buttons */
+    margin: 0;
+    min-height: 100vh;
+    background-color: #f4f4f9;
+}
+
+.buttons {
+    /* Styles for the container holding the buttons */
+    display: flex;
+    gap: 15px; /* Space between the buttons */
+    margin-bottom: 30px;
+}
+
+.buttons button {
+    /* General button styling */
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    color: #fff; /* White text for all buttons */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Specific button colors (assuming showToast logic handles the messages) */
+.buttons button:nth-child(1) { /* SUCCESS button */
+    background-color: #28a745; /* Green */
+}
+.buttons button:nth-child(2) { /* ERROR button */
+    background-color: #dc3545; /* Red */
+}
+.buttons button:nth-child(3) { /* INVALID button (using a warning/info color) */
+    background-color: #ffc107; /* Yellow/Amber */
+    color: #333; /* Darker text for better contrast on yellow */
+}
+
+.buttons button:hover {
+    /* Hover effect */
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+.buttons button:active {
+    /* Click effect */
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Toast Notification Styles ---
+*/
+
+#toastBox {
+    /* Container for all toast notifications */
+    position: fixed; /* Fixed position relative to the viewport */
+    bottom: 20px;    /* Start 20px from the bottom */
+    right: 20px;      /* Start 20px from the right */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; /* Align toasts to the right side of the container */
+    z-index: 1000;    /* Ensure toasts appear above other content */
+}
+
+/* Style for individual toasts (which would be dynamically added inside toastBox) */
+/* This style assumes your JavaScript creates a child element (e.g., a div with class 'toast') inside #toastBox */
+.toast {
+    /* Base style for a single toast */
+    width: 300px;
+    padding: 15px;
+    margin-top: 10px; /* Space between multiple toasts */
+    background-color: #333;
+    color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    opacity: 0; /* Start invisible for animation */
+    transform: translateX(100%); /* Start off-screen for animation */
+    /* Note: The 'animation' property here is an example. 
+       In a real app, you might add/remove classes or use JS for full control. */
+    animation: moveIn 0.5s forwards, moveOut 0.5s 3s forwards; 
+}
+
+.toast.success {
+    background-color: #4CAF50; /* Green */
+    color: #fff;
+}
+
+.toast.error {
+    background-color: #f44336; /* Red */
+    color: #fff;
+}
+
+.toast.invalid {
+    background-color: #ff9800; /* Orange */
+    color: #fff;
+}
+
+
+.toast i {
+    /* Icon styling (assuming you use a font-icon library like FontAwesome) */
+    margin-right: 10px;
+    font-size: 1.2em;
+}
+
+/* --- Keyframe Animation for Toast Movement ---
+*/
+@keyframes moveIn {
+    0% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes moveOut {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}

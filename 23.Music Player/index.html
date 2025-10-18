@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="music-player">
+      <nav>
+        <div class="circle">
+          <img src="https://www.svgrepo.com/show/118900/right-arrow-angle.svg" alt="Back">
+        </div>
+        <div class="circle">
+          <img src="https://www.iconarchive.com/download/i111946/fa-team/fontawesome/FontAwesome-Bars.1024.png" alt="Menu">
+        </div>
+      </nav>
+
+      <img src="https://static.vecteezy.com/system/resources/previews/037/044/052/non_2x/ai-generated-studio-shot-of-black-headphones-over-music-note-explosion-background-with-empty-space-for-text-photo.jpg" alt="Album Art" class="song-img">
+
+      <h1>Despacito</h1>
+      <p>by Luis Fonsi ft. Daddy Yankee</p>
+
+      <audio id="song">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+
+      <input type="range" value="0" id="progress">
+
+      <div class="controls">
+        <div><img src="https://creazilla-store.fra1.digitaloceanspaces.com/icons/3205935/backward-icon-md.png" id="back" alt="Backward"></div>
+        <div><img onclick="playPause()" src="https://www.iconarchive.com/download/i135368/microsoft/fluentui-emoji-mono/Play-Button.1024.png" id="ctrlIcon" alt="Play/Pause Button"></div>
+        <div><img src="https://www.svgrepo.com/show/502625/double-arrow-right.svg" id="next" alt="Forward"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

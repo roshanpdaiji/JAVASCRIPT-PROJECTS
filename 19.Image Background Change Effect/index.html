@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Background Change Effect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="img-box">
+      <!-- Transparent PNG (on top) -->
+      <img src="./l-intro-1652473332-removebg-preview.png" alt="Intro Image" id="originalImg">
+
+      <div class="img-wrap">
+        <img src="l-intro-1652473332.jpg" alt="">
+      </div>
+
+      <span id="line">
+        <img class="arrow" src="https://th.bing.com/th/id/R.0673093bbfcecc10fc43a2e61243415c?rik=1pH9V0jCRyiRdQ&riu=http%3a%2f%2fclipart-library.com%2fimages_k%2farrow-image-transparent%2farrow-image-transparent-9.png&ehk=tGpJQDxnJ%2bq7S2HVaT2wMHWwaLHTtpQ%2b%2baxiZvotuvY%3d&risl=&pid=ImgRaw&r=0" alt="">
+      </span>
+
+    </div>
+  </div>
+
+  <script>
+    var ImgBox = document.querySelector('.img-box');
+    var ImgWrap = document.querySelector('.img-wrap');
+    var originalImg = document.getElementById('originalImg');
+    var line = document.getElementById('line');
+    var arrow = document.querySelector('.arrow');
+
+    // Fix image sizing
+    originalImg.style.width = ImgBox.offsetWidth + "px";
+    originalImg.style.height = ImgBox.offsetHeight + "px";
+    ImgWrap.querySelector('img').style.width = ImgBox.offsetWidth + "px";
+    ImgWrap.querySelector('img').style.height = ImgBox.offsetHeight + "px";
+
+    // Initial position
+    ImgWrap.style.width = ImgBox.offsetWidth / 2 + "px";
+    line.style.left = ImgBox.offsetWidth / 2 + "px";
+
+    var leftSpace = ImgBox.getBoundingClientRect().left;
+    var isDragging = false;
+
+    // Start dragging only on arrow
+    arrow.addEventListener('mousedown', function() {
+      isDragging = true;
+      document.body.style.cursor = 'ew-resize';
+    });
+
+    // Stop dragging
+    window.addEventListener('mouseup', function() {
+      isDragging = false;
+      document.body.style.cursor = 'default';
+    });
+
+    // Drag slide
+    window.addEventListener('mousemove', function(e) {
+      if (!isDragging) return;
+
+      var x = e.clientX - leftSpace;
+
+      // Clamp values
+      if (x < 0) x = 0;
+      if (x > ImgBox.offsetWidth) x = ImgBox.offsetWidth;
+
+      ImgWrap.style.width = x + "px";
+      line.style.left = x + "px";
+    });
+  </script>
+
+</body>
+</html>

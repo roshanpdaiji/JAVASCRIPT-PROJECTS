@@ -1,0 +1,92 @@
+
+/* Global styles */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+}
+
+/* Container box */
+.container {
+  background-color: #fff;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Heading */
+.container h1 {
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Input box wrapper */
+.input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border 0.3s;
+}
+
+.input-box:focus-within {
+  border-color: #3b82f6; /* blue focus */
+}
+
+/* Password input */
+.input-box input {
+  flex: 1;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+  color: #333;
+  background-color: transparent;
+}
+
+/* Toggle icon */
+.input-box img {
+  width: 25px;
+  height: 25px;
+  cursor: pointer;
+  padding: 5px;
+  transition: transform 0.2s;
+}
+
+.input-box img:hover {
+  transform: scale(1.1);
+}
+
+/* Info text */
+.container p {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+
+
+
+
+.input-box input::-ms-reveal {
+    display: none !important;
+    opacity: 0 !important;
+}
+
+.input-box input::-webkit-contacts-auto-fill-button,
+.input-box input::-webkit-credentials-auto-fill-button {
+    visibility: hidden;
+    display: none !important;
+    /* ... other properties */
+}

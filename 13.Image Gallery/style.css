@@ -1,0 +1,71 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+/* Gallery container */
+.gallery {
+    width: 900px;
+    display: flex;           /* Flex layout for horizontal scrolling */
+    gap: 20px;               /* Space between images */
+    padding: 10px;
+    overflow-x: auto;        /* Enable horizontal scroll */
+    background: #f0f0f0;
+    scroll-behavior: smooth; /* Smooth scroll when using buttons or gestures */
+}
+
+/* Each image wrapper (if you use <div> inside gallery) */
+.gallery div {
+    flex: 0 0 auto;          /* Prevent shrinking, maintain width */
+    display: flex;
+    gap: 20px;
+}
+
+/* Images */
+.gallery div img {
+    flex: 0 0 auto;          /* Prevent shrinking */
+    width: 100%;            /* Fixed width for each image */
+    height: 150px;           /* Fixed height or adjust as needed */
+    border-radius: 5px;
+    object-fit: cover;     /* Cover ensures image fills the box nicely */
+filter:grayscale(100%);
+    transition: transform 0.5s
+}
+
+.gallery ::-webkit-scrollbar{
+    display:none;
+
+}
+
+
+/* Gallery wrapper styling */
+.gallery-wrap {
+    display: flex;               /* Enable flex layout */
+    align-items: center;         /* Vertically center items */
+    justify-content: center;     /* Horizontally center items */
+    margin: 10% auto;            /* Top & bottom margin 10%, center horizontally */
+    gap: 20px;                   /* Optional: space between items */
+}
+
+/* Back and Next buttons */
+#backBtn,
+#nextBtn {
+    width: 50px;                 /* Button width */
+    cursor: pointer;             /* Show pointer on hover */
+    margin: 40px;                /* Margin around buttons */
+}
+
+/* Gallery images inside div */
+.gallery div img {
+    transition: transform 0.3s ease, filter 0.3s ease; /* Smooth hover effects */
+}
+
+/* Hover effect on gallery images */
+.gallery div img:hover {
+    filter: grayscale(0);        /* Remove any grayscale filter */
+    cursor: pointer;             /* Pointer cursor on hover */
+    transform: scale(1.1);       /* Slight zoom effect */
+}
+

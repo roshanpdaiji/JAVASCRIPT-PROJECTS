@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Page</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="product">
+      <div class="gallery">
+        <img id="productImg"
+          src="https://handcmediastorage.blob.core.windows.net/productimages/WE/WEPZT001-N01-134504-1400px-1820px.jpg"
+          alt="Casual T Shirt"
+        />
+        <div class="controls">
+            <span class="btn active"></span>
+            <span class="btn"></span>
+            <span class="btn"></span>
+            
+        </div>
+      </div>
+
+      <div class="details">
+        <h1>Casual T-Shirt</h1>
+        <h2>$15.00</h2>
+        <h3>30% OFF</h3>
+
+        <p>
+          This casual T-shirt is made from soft, breathable cotton fabric that keeps you comfortable all day long. 
+          Perfect for daily wear, workouts, or weekend outings. Available in multiple colors and sizes.
+        </p>
+
+        <form>
+          <!-- Size selection -->
+          <div class="size-select">
+            <p>Size</p>
+            <label><input type="radio" name="size"><span>S</span></label>
+            <label><input type="radio" name="size"><span>M</span></label>
+            <label><input type="radio" name="size"><span>L</span></label>
+            <label><input type="radio" name="size"><span>XL</span></label>
+            <label><input type="radio" name="size"><span>XXL</span></label>
+          </div>
+
+          <!-- Color selection -->
+          <div class="color-select">
+            <p>Color</p>
+            <label><input type="radio" name="color"><span class="color color-1"></span></label>
+            <label><input type="radio" name="color"><span class="color color-2"></span></label>
+            <label><input type="radio" name="color"><span class="color color-3"></span></label>
+            <label><input type="radio" name="color"><span class="color color-4"></span></label>
+          </div>
+
+          <!-- Quantity -->
+          <div class="quantity-select">
+            <p>Quantity</p>
+            <input type="number" min="1" value="1">
+          </div>
+
+          <!-- Buy Button -->
+          <button type="button">Buy Now</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+
+
+
+</body>
+
+</html>

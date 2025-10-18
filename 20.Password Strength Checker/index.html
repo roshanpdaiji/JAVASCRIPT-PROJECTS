@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Strength Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="input-box">
+            <input id="password" type="password" placeholder="Password">
+            <button type="submit"> <img src="https://th.bing.com/th/id/R.0673093bbfcecc10fc43a2e61243415c?rik=1pH9V0jCRyiRdQ&riu=http%3a%2f%2fclipart-library.com%2fimages_k%2farrow-image-transparent%2farrow-image-transparent-9.png&ehk=tGpJQDxnJ%2bq7S2HVaT2wMHWwaLHTtpQ%2b%2baxiZvotuvY%3d&risl=&pid=ImgRaw&r=0" alt=""> </button>
+        </div>
+        <p id="message">Password is <span id="strength"></span> </p>
+    </div>
+
+
+    <script>
+
+        var pass = document.getElementById("password");
+        var msg = document.getElementById("message");
+        var str = document.getElementById("strength");
+
+      pass.addEventListener("input", () => {
+    if(pass.value.length > 0){
+        msg.style.display = 'block';
+    } else {
+        msg.style.display = 'none';
+    }
+
+    if(pass.value.length < 4){
+        str.innerHTML = "Weak";
+        pass.style.borderColor = "red";
+        msg.style.color = 'red';
+    } else if(pass.value.length <= 8){
+        str.innerHTML = "Medium";
+        pass.style.borderColor = "orange";
+        msg.style.color = 'orange';
+    } else {
+        str.innerHTML = "Strong";
+        pass.style.borderColor = "green";
+        msg.style.color = 'green';
+    }
+});
+
+
+
+    </script>
+    
+</body>
+</html>

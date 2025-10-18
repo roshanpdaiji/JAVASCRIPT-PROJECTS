@@ -1,0 +1,251 @@
+/* -------------------------------
+ * 1. Base Reset & Page Layout
+ * ------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #74b9ff, #a29bfe);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* -------------------------------
+ * 2. Form Container
+ * ------------------------------- */
+.container {
+  width: 100%;
+  max-width: 480px;
+}
+
+.form-box {
+  background: #fff;
+  padding: 40px 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.6s ease;
+}
+
+.form-box h2 {
+  text-align: center;
+  color: #2d3436;
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+/* -------------------------------
+ * 3. Input Groups (Crucial for inner positioning)
+ * ------------------------------- */
+.input-group {
+  margin-bottom: 20px;
+  position: relative; /* Parent for absolute positioning */
+}
+
+.input-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  /* Default padding for inputs */
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+  border-color: #0984e3;
+  box-shadow: 0 0 5px rgba(9, 132, 227, 0.3);
+  outline: none;
+}
+
+.input-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* -------------------------------
+ * 4. Validation Styling (New Design)
+ * ------------------------------- */
+
+/* Base style for the validation span (the icon container) */
+.input-group span {
+  /* Position absolute relative to .input-group */
+  position: absolute; 
+  right: 15px;
+  /* Aligns vertically in the middle of a single-line input */
+  top: 40px; 
+  font-size: 13px;
+  font-weight: 500;
+  display: block; /* Ensure the span is always a block element */
+  pointer-events: none; /* Allows clicks to pass through to the input */
+  z-index: 10;
+  height: 0; /* Collapse the text height so only the icon is visible */
+  overflow: visible;
+}
+
+/* --- Input field padding adjustment when validation is active --- */
+.input-group.error input,
+.input-group.success input {
+    /* Increased padding to make space for the inner icon */
+    padding-right: 40px; 
+}
+
+/* Textarea icon positioning adjustment (needs a different 'top' value) */
+.input-group.error textarea + span,
+.input-group.success textarea + span {
+    top: 55px; /* Adjust as needed for multi-line textarea */
+}
+
+
+/* --------------------- */
+/* --- ERROR STATE --- */
+/* --------------------- */
+
+.input-group.error input,
+.input-group.error textarea {
+  border-color: #e74c3c;
+  background-color: #fef4f4;
+}
+
+/* Error Message Text - positioned below the input */
+.input-group.error span {
+    height: auto; /* Allow text to be visible */
+    top: 100%; /* Position the text below the input field */
+    right: auto;
+    left: 0;
+    margin-top: 5px;
+    font-size: 13px;
+    color: #e74c3c;
+    /* Hide the icon when displaying the error message text below */
+}
+
+/* Error Icon inside the input field (hidden when text is showing below) */
+.input-group.error input:not(:placeholder-shown) + span::before {
+    content: "\f06a"; /* Font Awesome solid circle exclamation icon */
+    font-family: 'Font Awesome 6 Free'; 
+    font-weight: 900; 
+    color: #e74c3c;
+    font-size: 18px;
+    position: absolute;
+    right: -10px; /* Adjust based on span's 'right' and desired position */
+    top: 0;
+}
+
+
+/* ----------------------- */
+/* --- SUCCESS STATE --- */
+/* ----------------------- */
+
+.input-group.success input,
+.input-group.success textarea {
+  border-color: #2ecc71;
+  background-color: #e8f5e9;
+}
+
+.input-group.success span {
+    height: 0; /* Keep the text hidden for success */
+    top: 40px; /* Reposition icon for single-line input */
+    right: 15px;
+}
+
+.input-group.success textarea + span {
+    top: 55px; /* Reposition icon for multi-line textarea */
+}
+
+
+/* Success Icon (Styled to look prominent/like the requested image) */
+.input-group.success span::after {
+    content: "\f058"; /* Font Awesome solid check circle icon */
+    font-family: 'Font Awesome 6 Free'; 
+    font-weight: 900; 
+    color: #2ecc71; /* Green color */
+    font-size: 24px; /* Larger icon */
+    display: block;
+    line-height: 1; 
+    /* Create a prominent/bold checkmark look */
+    text-shadow: 0 0 5px rgba(46, 204, 113, 0.4); 
+}
+
+/* Hide the icon for the error state when text is displayed below */
+.input-group.error span::after {
+    content: none !important;
+}
+
+
+/* -------------------------------
+ * 5. Submit Button
+ * ------------------------------- */
+.form-box button {
+  width: 100%;
+  padding: 12px;
+  background: #0984e3;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  margin-top: 10px;
+}
+
+.form-box button:hover {
+  background: #065fa3;
+}
+
+.form-box button:active {
+  transform: scale(0.98);
+}
+
+/* -------------------------------
+ * 6. Submit Error Message
+ * ------------------------------- */
+#submit-error {
+  text-align: center;
+  color: #e74c3c;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 15px;
+  display: none;
+}
+
+.input-group .checkmark {
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+
+/* -------------------------------
+ * 7. Animation
+ * ------------------------------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,122 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: linear-gradient(135deg, #74b9ff, #a29bfe);
+}
+
+.container {
+  background: #fff;
+  padding: 40px 45px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  width: 350px;
+  transition: 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-5px);
+}
+
+.container p {
+  font-size: 20px;
+  color: #2d3436;
+  margin-bottom: 25px;
+  font-weight: 600;
+}
+
+.container input {
+  width: 100%;
+  padding: 12px 15px;
+  font-size: 16px;
+  border: 2px solid #dfe6e9;
+  border-radius: 10px;
+  outline: none;
+  margin-bottom: 20px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.container input:focus {
+  border-color: #6c5ce7;
+  box-shadow: 0 0 8px rgba(108, 92, 231, 0.4);
+}
+
+.container button {
+  background: #6c5ce7;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.container button:hover {
+  background: #5a4ae3;
+  transform: scale(1.05);
+}
+
+#imgBox {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, margin 0.5s ease;
+}
+
+#imgBox.show-img {
+  max-height: 300px;
+  margin: 20px auto;
+  border: 2px dashed #b2bec3;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f9f9f9;
+}
+
+#imgBox img {
+  width: 150px;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Error Animation */
+.error {
+  border-color: #e17055 !important;
+  animation: shake 0.3s linear 3;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 400px) {
+  .container {
+    width: 90%;
+    padding: 30px;
+  }
+
+  .container p {
+    font-size: 18px;
+  }
+
+  .container button {
+    width: 100%;
+  }
+}
+
+
+
+

@@ -1,0 +1,89 @@
+/* General Page Style */
+body {
+    background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Main App Card */
+.app {
+    background: #fff;
+    width: 400px;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+/* Title */
+.app h1 {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* Question */
+.quiz h2 {
+    font-size: 20px;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Answer Buttons Container */
+.answer-button {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Answer Buttons */
+.btn {
+    background: #f1f1f1;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover:not([disabled]) {
+    background: #6c63ff;
+    color: white;
+}
+
+.btn:disabled{
+    cursor: no-drop;
+}
+
+/* Next Button */
+#next-btn {
+    background: #6c63ff;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s ease;
+    display: none; /* hidden until needed */
+}
+
+#next-btn:hover {
+    background: #5547e2;
+}
+
+
+.correct{
+    background: #9aeabc;
+}
+
+.incorrect{
+    background: #ff9393;
+}
+

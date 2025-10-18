@@ -1,0 +1,153 @@
+/*
+ * 🌐 Global Reset: Normalize spacing and set modern font
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Gill Sans', Calibri, sans-serif;
+}
+
+/*
+ * 🧭 Main Container: Center horizontally, align to top
+ */
+.container {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #e6f0ff, #f0f8ff);
+    color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 60px 20px;
+}
+
+/*
+ * 🧮 Calculator Box: Input Section
+ */
+.calculator {
+    width: 100%;
+    max-width: 480px;
+    background: #2e2e2e;
+    color: #fff;
+    padding: 40px 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    margin-bottom: 25px;
+    transition: transform 0.2s ease;
+}
+
+.calculator:hover {
+    transform: translateY(-5px);
+}
+
+/*
+ * 🧷 Heading
+ */
+.calculator h1 {
+    font-size: 38px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+}
+
+.calculator h1 span {
+    color: #ffff76;
+}
+
+/*
+ * 🧩 Input Box: Input field + button
+ */
+.input-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px 20px;
+    gap: 10px;
+}
+
+/*
+ * 📅 Input Field
+ */
+.input-box input {
+    flex-grow: 1;
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    padding: 0 15px;
+    font-size: 18px;
+    color: #333;
+    background: #fff;
+    outline: none;
+    transition: box-shadow 0.2s ease;
+}
+
+.input-box input:focus {
+    box-shadow: 0 0 0 3px #ffff76;
+}
+
+/*
+ * 🚀 Button Styles
+ */
+.input-box button {
+    width: 120px;
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    background: #ffff76;
+    color: #2e2e2e;
+    font-weight: 600;
+    font-size: 17px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.input-box button:hover {
+    background: #fdfd5b;
+    transform: scale(1.05);
+}
+
+/*
+ * 📆 Date Picker Icon (Webkit)
+ */
+.input-box input::-webkit-calendar-picker-indicator {
+    background-color: #fff;
+    padding: 4px;
+    border-radius: 5px;
+    cursor: pointer;
+    opacity: 1;
+}
+
+/*
+ * 📊 Result Box
+ */
+#result {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    color: #2e2e2e;
+    padding: 30px 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    font-size: 20px;
+    line-height: 1.6;
+    text-align: left;
+    transition: transform 0.2s ease;
+}
+
+#result:hover {
+    transform: translateY(-3px);
+}
+
+/*
+ * Highlighted Result Values
+ */
+#result span {
+    color: #ff8c00;
+    font-weight: 600;
+    font-size: 24px;
+    display: inline;
+}

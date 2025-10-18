@@ -1,0 +1,68 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Centering the Calendar */
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #4e54c8, #8f94fb);
+}
+
+/* Main Container */
+.hero {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.calender {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border-radius: 12px;
+    width: 300px;
+    padding: 20px;
+    color: #333;
+}
+
+/* Left Section */
+.left {
+    text-align: center;
+}
+
+#date {
+    font-size: 50px;
+    font-weight: 700;
+    color: #4e54c8;
+}
+
+#day {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Right Section */
+.right {
+    text-align: right;
+}
+
+#month {
+    font-size: 22px;
+    font-weight: 600;
+    color: #8f94fb;
+}
+
+#year {
+    font-size: 18px;
+    font-weight: 500;
+    color: #555;
+}
